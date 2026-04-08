@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Satisfy', cursive;
+  --font-body: 'Inter', sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  /* Primary Palette: Purple Tones (Dark Purple, Russian Violet, Tekhelet) */
+  --color-primary-50: #f5f0f7;
+  --color-primary-100: #e8dcec;
+  --color-primary-200: #d1b8da;
+  --color-primary-300: #b38bc2;
+  --color-primary-400: #945aa8;
+  --color-primary-500: #571F7D; /* Tekhelet */
+  --color-primary-600: #4a1a67;
+  --color-primary-700: #3C1351; /* Russian Violet */
+  --color-primary-800: #2f0f40;
+  --color-primary-900: #210724; /* Dark Purple */
+
+  /* Accent Palette: Green Tones (Dartmouth Green, Pakistan Green) */
+  --color-accent-50: #f0f7f2;
+  --color-accent-100: #dce8df;
+  --color-accent-200: #b8d1be;
+  --color-accent-300: #8cb396;
+  --color-accent-400: #5a9469;
+  --color-accent-500: #1F6131; /* Dartmouth Green */
+  --color-accent-600: #1a5229;
+  --color-accent-700: #0f5524;
+  --color-accent-800: #074417; /* Pakistan Green */
+  --color-accent-900: #053313;
+
+  /* Light Section Backgrounds */
+  --color-light-50: #faf8fb;
+  --color-light-100: #f5f0f7;
+  --color-light-200: #ebe3f0;
+
+  /* Warm Tints for Gradients */
+  --color-warm-50: #faf5fc;
+  --color-warm-100: #f5eaf9;
+  --color-warm-200: #ebd5f3;
+  --color-warm-300: #ddbaea;
+  --color-warm-400: #c996de;
+
+  /* Rose for Special Accents */
+  --color-rose-50: #fff1f5;
+  --color-rose-100: #ffe4ec;
+  --color-rose-200: #fecce0;
+  --color-rose-300: #ff99c2;
+  --color-rose-400: #FF4081;
+  --color-rose-500: #E91E63;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #210724; /* Dark Purple */
+  color: #ffffff;
+}
+
+/* ========== ANIMATIONS ========== */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(-2deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes paint-stroke {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+
+/* Firefly Animation - Glowing orbs that float and pulse */
+@keyframes firefly {
+  0%, 100% { 
+    opacity: 0; 
+    transform: translate(0, 0) scale(0);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-10px, -20px) scale(1);
+  }
+  30% {
+    opacity: 0.8;
+    transform: translate(20px, -40px) scale(1.2);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-15px, -60px) scale(0.9);
+  }
+  70% {
+    opacity: 0.6;
+    transform: translate(25px, -30px) scale(1.1);
+  }
+  90% {
+    opacity: 0.3;
+    transform: translate(-5px, -10px) scale(0.8);
+  }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 5s ease-in-out infinite 1s; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+.animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; }
+.animate-paint-stroke { animation: paint-stroke 1.2s ease-out forwards; }
+.animate-firefly { animation: firefly 8s ease-in-out infinite; }
+
+/* ========== UTILITY CLASSES ========== */
+
+.text-gradient {
+  background: linear-gradient(135deg, #571F7D, #1F6131); /* Tekhelet to Dartmouth Green */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #210724 0%, #3C1351 50%, #571F7D 100%); /* Dark Purple to Tekhelet */
+}
+
+.card-glow:hover {
+  box-shadow: 0 0 40px rgba(87, 31, 125, 0.3), 0 0 80px rgba(31, 97, 49, 0.15); /* Purple & Green Glow */
+}
+
+.glass {
+  background: rgba(60, 19, 81, 0.3); /* Russian Violet with opacity */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(87, 31, 125, 0.3); /* Tekhelet border */
+}
+
+/* Light section glass variant */
+.glass-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(87, 31, 125, 0.2);
+}
+
+/* ========== RESPONSIVE UTILITIES ========== */
+
+@media (max-width: 768px) {
+  .hero-gradient {
+    background: linear-gradient(135deg, #210724 0%, #3C1351 100%);
+  }
+}
+
+/* ========== PRINT STYLES ========== */
+
+@media print {
+  .animate-float,
+  .animate-float-delayed,
+  .animate-firefly,
+  .animate-shimmer {
+    animation: none !important;
+  }
+  
+  .glass,
+  .glass-light {
+    background: white !important;
+    border: 1px solid #ddd !important;
+    backdrop-filter: none !important;
+  }
+}
